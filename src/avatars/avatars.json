@@ -1,0 +1,62 @@
+{
+  "bilibili": {
+    "checked": "2026-11-26",
+    "source": "https://i1.hdslb.com/bfs/face/28ea3ec663a068b08e3983ff9a16a25dfe939ff9.webp",
+    "updated": "2026-11-26"
+  },
+  "csdn": {
+    "checked": "2026-11-26",
+    "source": "https://profile-avatar.csdnimg.cn/8fd9f2b8032d4bab931eafc794ecae8a_imoutonomoe.jpg",
+    "updated": "2026-11-26"
+  },
+  "github": {
+    "checked": "2026-11-26",
+    "source": "https://avatars.githubusercontent.com/u/108920558?v=4",
+    "updated": "2026-11-26"
+  },
+  "miyoushe": {
+    "checked": "2026-11-26",
+    "source": "https://upload-bbs.miyoushe.com/upload/2024/04/28/74922506/dd7e7929d7b22ab23e33003e46ca8c9a_5305665557597137822.jpg",
+    "updated": "2026-11-26"
+  },
+  "myanimelist": {
+    "error": "URLError: <urlopen error timed out>"
+  },
+  "niconico": {
+    "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)>"
+  },
+  "pixiv": {
+    "checked": "2026-11-26",
+    "source": "https://i.pximg.net/user-profile/img/2024/04/28/15/00/41/25817336_276e0ef996272f89e1bdd1df79e77530_170.jpg",
+    "updated": "2026-11-26"
+  },
+  "qq": {
+    "checked": "2026-11-26",
+    "source": "https://q1.qlogo.cn/g?b=qq&nk=1409975342&s=640",
+    "updated": "2026-11-26"
+  },
+  "reddit": {
+    "error": "HTTPError: HTTP Error 403: Blocked"
+  },
+  "steam": {
+    "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)>"
+  },
+  "telegram": {
+    "checked": "2026-11-26",
+    "source": "https://cdn5.telesco.pe/file/X6phtZis7Ju-vM8h36bn3s5cZwScoTjpLGd08S_JASRgqymagbv3mYbiLKuV7DV1ois6nJWJSTSUwD_N9asKCCXAKf7cACXaUnc7mfIo7jVtW5RnFk2W4ML6ELFlvs2QCS5-CgwG8Xz-HYSVqxksPcIKN_WXhg2US_M_q3Zy5UnX8Sg_No60DTSLwBE2WRonjaxW8IPp41NNJuJvAI4C1dAQ6dGPv6hMLyPOCKz8rU-DKUw5114G5T8eDWLbTECAaH2QJkys9WFdyAnU9vuy2jeRBGlUkCVGM994yC-bJcoeWCJylb_z9h0bFEkNetZF_VF-iIx7bkhC8sK6kR-frQ.jpg",
+    "updated": "2026-11-26"
+  },
+  "x": {
+    "checked": "2026-11-26",
+    "source": "https://pbs.twimg.com/profile_images/1728393658733613056/Oe5wmnbo_400x400.jpg",
+    "updated": "2026-11-26"
+  },
+  "youtube": {
+    "checked": "2026-11-26",
+    "source": "https://yt3.googleusercontent.com/2-3ciRmI-MCaZWfss5UhUVx6-JDIYSqVjy8AkVHJ15skDRfCOG4kwRDBnK5wgfQrF-9ZCM852w=s900-c-k-c0x00ffffff-no-rj",
+    "updated": "2026-11-26"
+  },
+  "zhihu": {
+    "error": "HTTPError: HTTP Error 403: Forbidden"
+  }
+}

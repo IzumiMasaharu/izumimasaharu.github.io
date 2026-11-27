@@ -1,0 +1,55 @@
+# 每天自动更新 Contact 页面里的平台头像
+# 头像有变化才会提交；提交后主动请求一次 GitHub Pages 部署
+# （用 GITHUB_TOKEN 推送的提交不会自动触发 Pages 构建）
+name: 更新头像
+
+on:
+  schedule:
+    - cron: "0 20 * * *"   # 每天北京时间 04:00
+  workflow_dispatch:        # 也可以在 Actions 页面手动运行
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-avatars
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: pip install pillow
+
+      - name: 抓取头像
+        run: python tools/update-avatars.py
+
+      - name: 有变化就提交
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/avatars
+          if git diff --cached --quiet -- src/avatars/*.webp; then
+            echo "头像没有变化，不提交"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: 更新平台头像 $(TZ=Asia/Shanghai date +%F)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 触发 Pages 部署
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "部署请求失败，下次手动推送时会一起部署"

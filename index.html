@@ -1,92 +1,326 @@
-</body>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN" class="is-loading">
     <head>
-        <meta http-equiv="Pragma" content="no-cache">
-        <meta http-equiv="Cache-Control" content="no-cache">
-        <meta http-equiv="Expires" content="0">
-
         <meta charset="UTF-8">
-        <meta name="IzumiMasaharu" content="width=device-width, initial-scale=1.0">
-        <title>Profile-of-Izumi</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Izumi Masaharu">
+        <meta name="description" content="和泉 正治 / Izumi Masaharu，广州库洛游戏图形工程师。实时渲染、引擎与 Shader。">
+        <meta name="theme-color" content="#f6f8fb">
+        <meta property="og:title" content="和泉 正治 | Izumi Masaharu">
+        <meta property="og:description" content="图形工程师 · 广州库洛游戏">
+        <meta property="og:type" content="website">
+        <title>和泉 正治 | Izumi Masaharu</title>
 
-        <!-- <link rel="shortcut icon" href="./src/ico/favicon.ico" type="image/x-icon"> -->
+        <link rel="icon" href="./favicon.ico">
+        <link rel="preload" href="./src/fonts/matisse-subset.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="./src/images/oc.webp" as="image">
 
+        <link rel="stylesheet" href="./styles/base.css">
         <link rel="stylesheet" href="./styles/loader.css">
-        <link rel="stylesheet" href="./styles/sidebar.css">
-        <link rel="stylesheet" href="./styles/content.css">
+        <link rel="stylesheet" href="./styles/site.css">
+        <noscript><style>#loadingContainer { display: none; } .reveal { opacity: 1; transform: none; }</style></noscript>
 
-        <style>
-            body {
-                background-image: url("./src/images/background.png");
-                background-repeat: no-repeat;
-                background-size: cover;
-                background-attachment: fixed;
-                background-position: center;
-            }
-
-            body::before {
-                content: "";
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background-color: rgba(0, 0, 0, 0.2); /* 添加半透明的黑色遮罩层 */
-            }
-        </style>
-
-        <script src="./js/loading.js"></script>
-        <script src="./js/changePage.js"></script>
-        <script src="./js/toggleMute.js"></script>
-
+        <script>document.documentElement.classList.add("js");</script>
+        <script src="./js/loading.js" defer></script>
+        <script src="./js/bgm.js" defer></script>
+        <script src="./js/threads.js" defer></script>
+        <script src="./js/main.js" defer></script>
     </head>
 
     <body>
-        <div id="loadingContainer">
-            <div class="loader"></div>
-            <div class="text">
-                <strong>迷子でもいい、迷子でも進め。</strong>
+        <div id="loadingContainer" aria-hidden="true">
+            <div class="bgRect" style="--c: var(--anon)"></div>
+            <div class="bgRect" style="--c: var(--soyo)"></div>
+            <div class="bgRect" style="--c: var(--tomori)"></div>
+            <div class="bgRect" style="--c: var(--taki)"></div>
+            <div class="bgRect" style="--c: var(--rana)"></div>
+            <div class="loaderVeil">
+                <div class="loader"></div>
+                <div class="text">迷子でもいい、迷子でも進め。</div>
+                <div class="loadBar"></div>
             </div>
         </div>
 
-        <header>
-            <div class="sidebar">
-                <img id="musicIcon" src="./src/images/volume_on.jpg" alt="musicIcon" onclick="toggleMute()">
-                <img id="pausedIcon" src="./src/images/mute.png" alt="pausedIcon" hidden>
+        <a class="skip" href="#about">跳到正文</a>
 
-                <div class="avatar">
-                    <br><br>
-                    <img src="./src/images/rikki.jpg" alt="Avatar">
-                </div>
-
-                <h2 style="color: #4400ff; font-size: 2vw;">和泉 正治</h2>
-                <h3 style="color: #4400ff; font-size: 1.5vw;"><em>Izumi Masaharu</em></h3>
-
-                <strong>
-                <hr> <a href="#" onclick="changePage('content/home/home.html')">Home</a>
-                <hr> <a href="#">About</a>
-                <hr> <a href="#">Services</a>
-                <hr> <a href="#" onclick="changePage('content/contact/contact.html')">Contact</a>
-                <hr>
-                </strong>
-
-                <p style="text-align: center; color: #1a1a1a; line-height: 70%; font-size: 1vw;">&copy; 2021 Izumi Masaharu. 
-                <p style="text-align: center; color: #1a1a1a; line-height: 70%; font-size: 1vw;">All Rights Reserved.</p>   
-            </div>
+        <header class="topbar">
+            <a class="brand" href="#top" aria-label="回到顶部">
+                <span class="brand-avatar"><img src="./src/thumbs/rikki.webp" alt="" width="320" height="320"></span>
+                <span class="brand-name">Izumi Masaharu</span>
+            </a>
+            <nav class="nav" aria-label="主导航">
+                <a href="#about">About</a>
+                <a href="#career">Career</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button id="musicIcon" class="disc" type="button" aria-label="播放背景音乐" aria-pressed="true">
+                <img src="./src/thumbs/volume_on.webp" alt="">
+            </button>
         </header>
 
         <main>
-            <div class="content">
-                <div>
-                    <iframe id="myFrame" src="content/home/home.html" style="width:100%; height:100%; border:none;border-radius: 20px;"></iframe>
+            <section class="hero" id="top">
+                <canvas class="threads" aria-hidden="true"></canvas>
+
+                <div class="hero-inner">
+                    <div class="hero-text">
+                        <p class="eyebrow mono">Graphics Engineer <span>@</span> Kuro Games</p>
+                        <h1 class="hero-name">和泉 正治</h1>
+                        <p class="hero-latin">Izumi Masaharu</p>
+                        <p class="hero-lead">
+                            图形工程师 · 广州库洛游戏<br>
+                            <span class="mono">Real-time Rendering / Engine / Shader</span>
+                        </p>
+                        <div class="hero-actions">
+                            <a class="btn btn-primary" href="#about">关于我</a>
+                            <a class="btn" href="#contact">联系方式</a>
+                            <a class="btn btn-icon" href="https://github.com/IzumiMasaharu" target="_blank" rel="noopener" aria-label="GitHub">
+                                <img src="./src/ico/github.png" alt="" width="22" height="22">
+                            </a>
+                        </div>
+                    </div>
+
+                    <figure class="hero-figure">
+                        <div class="hero-halo" aria-hidden="true"></div>
+                        <img src="./src/images/oc.webp" alt="和泉 正治的 OC：猫耳、黑色连帽衫、挂着相机，手里拿着手柄和平板" width="999" height="1600">
+                    </figure>
                 </div>
-            </div>
+
+                <p class="hero-motto" lang="ja"><span>迷子でもいい、</span><span>迷子でも進め。</span></p>
+            </section>
+
+            <section class="section" id="about" style="--c: var(--tomori); --ci: var(--tomori-ink)">
+                <header class="section-head reveal">
+                    <span class="section-no mono">01</span>
+                    <h2 class="section-title">About</h2>
+                    <span class="section-sub">关于我</span>
+                </header>
+
+                <div class="about-grid">
+                    <div class="about-intro reveal">
+                        <p class="about-lead">在库洛游戏写让画面变好看、跑得更快的代码。</p>
+                        <p>日常与 UE5、Shader 和帧时间打交道。</p>
+                        <p>下班后听 J-POP、打游戏，偶尔背着相机出门。</p>
+
+                        <ul class="facts">
+                            <li><span class="i i-map-pin"></span>广州</li>
+                            <li><span class="i i-languages"></span>中文 · English · 日本語 <em>N2</em></li>
+                        </ul>
+                        <ul class="hobbies">
+                            <li style="--h: var(--tomori)"><span class="i i-camera"></span>摄影</li>
+                            <li style="--h: var(--anon)"><span class="i i-gamepad-2"></span>游戏</li>
+                            <li style="--h: var(--soyo)"><span class="i i-sparkles"></span>ACG</li>
+                            <li style="--h: var(--taki)"><span class="i i-music"></span>J-POP</li>
+                        </ul>
+                    </div>
+
+                    <ul class="stack reveal" aria-label="技术栈">
+                        <li class="wide"><img src="./src/ico/stack/unreal.svg" alt=""><span><strong>Unreal Engine 5</strong><small>Engine</small></span></li>
+                        <li><img src="./src/ico/stack/cpp.svg" alt=""><span><strong>C++</strong><small>Language</small></span></li>
+                        <li><img src="./src/ico/stack/hlsl.svg" alt=""><span><strong>HLSL</strong><small>Shader</small></span></li>
+                        <li><img src="./src/ico/stack/directx.svg" alt=""><span><strong>DirectX 12 / 11</strong><small>Graphics API</small></span></li>
+                        <li><img src="./src/ico/stack/renderdoc.svg" alt=""><span><strong>RenderDoc</strong><small>GPU Debug</small></span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section" id="career" style="--c: var(--anon); --ci: var(--anon-ink)">
+                <header class="section-head reveal">
+                    <span class="section-no mono">02</span>
+                    <h2 class="section-title">Career</h2>
+                    <span class="section-sub">经历</span>
+                </header>
+
+                <div class="career">
+                    <div class="career-block reveal">
+                        <h3 class="block-title"><span class="i i-briefcase-business"></span>工作经历</h3>
+                        <ol class="entries">
+                            <li>
+                                <img class="entry-logo" src="./src/ico/kuro.png" alt="">
+                                <div>
+                                    <h4>库洛游戏 <small>Kuro Games</small></h4>
+                                    <p>图形工程师</p>
+                                </div>
+                                <span class="entry-date mono">2026 — Now</span>
+                            </li>
+                            <li>
+                                <img class="entry-logo" src="./src/ico/huawei.svg" alt="">
+                                <div>
+                                    <h4>华为 <small>Huawei</small></h4>
+                                    <p>图形渲染 · 实习</p>
+                                </div>
+                                <span class="entry-date mono">2025.07 — 2025.11</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="career-block reveal">
+                        <h3 class="block-title"><span class="i i-graduation-cap"></span>教育经历</h3>
+                        <ol class="entries">
+                            <li>
+                                <img class="entry-logo" src="./src/ico/hit.png" alt="">
+                                <div>
+                                    <h4>哈尔滨工业大学 <small>HIT</small></h4>
+                                    <p>软件工程 · 本科</p>
+                                </div>
+                                <span class="entry-date mono">2022 — 2026</span>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <section class="band reveal" aria-hidden="true">
+                <div class="slices">
+                    <div class="slice" style="--n: 0; --c: var(--anon)"><img src="./src/images/background.jpg" alt="" loading="lazy"></div>
+                    <div class="slice" style="--n: 1; --c: var(--soyo)"><img src="./src/images/background.jpg" alt="" loading="lazy"></div>
+                    <div class="slice" style="--n: 2; --c: var(--tomori)"><img src="./src/images/background.jpg" alt="" loading="lazy"></div>
+                    <div class="slice" style="--n: 3; --c: var(--taki)"><img src="./src/images/background.jpg" alt="" loading="lazy"></div>
+                    <div class="slice" style="--n: 4; --c: var(--rana)"><img src="./src/images/background.jpg" alt="" loading="lazy"></div>
+                </div>
+                <span class="band-credit">&copy; BanG Dream! Project</span>
+            </section>
+
+            <section class="section" id="contact" style="--c: var(--rana); --ci: var(--rana-ink)">
+                <header class="section-head reveal">
+                    <span class="section-no mono">03</span>
+                    <h2 class="section-title">Contact</h2>
+                    <span class="section-sub">联系方式</span>
+                </header>
+
+                <div class="contact">
+                    <div class="contact-row reveal" style="--c: var(--tomori)">
+                        <h3 class="contact-title"><span class="i i-mail"></span>联络用<span class="mono">06</span></h3>
+                        <div class="links">
+                            <a class="link" href="./src/images/telegram_personal.JPG" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/telegram.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/telegram.png" alt=""></span>
+                                <span class="link-info"><strong>Telegram</strong><span>@Imoutomoe · 和泉 正治</span></span>
+                            </a>
+                            <a class="link" href="./src/images/qq_personal.PNG" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/qq.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/qq.png" alt=""></span>
+                                <span class="link-info"><strong>QQ</strong><span>「テック・おたく 」 / 1409975342</span></span>
+                            </a>
+                            <a class="link" href="./src/images/wechat_personal.JPG" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/images/wechat_photo.gif" alt="" loading="lazy"><img class="link-logo" src="./src/ico/wechat.png" alt=""></span>
+                                <span class="link-info"><strong>WeChat</strong><span>「テック おたく 」/ Imoutomoe114514</span></span>
+                            </a>
+                            <a class="link" href="mailto:muyunze2009@outlook.com">
+                                <span class="link-pic"><img src="./src/thumbs/outlook_photo.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/outlook.png" alt=""></span>
+                                <span class="link-info"><strong>Outlook</strong><span>muyunze2009@outlook.com</span></span>
+                            </a>
+                            <a class="link" href="mailto:muyunze2009@gmail.com">
+                                <span class="link-pic"><img src="./src/thumbs/gmail_photo.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/gmail.png" alt=""></span>
+                                <span class="link-info"><strong>Gmail</strong><span>muyunze2009@gmail.com</span></span>
+                            </a>
+                            <a class="link" href="mailto:muyunze2009@qq.com">
+                                <span class="link-pic"><img src="./src/thumbs/qqmail_photo.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/qq-mail.png" alt=""></span>
+                                <span class="link-info"><strong>QQ Mail</strong><span>muyunze2009@qq.com</span></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="contact-row reveal" style="--c: var(--anon)">
+                        <h3 class="contact-title"><span class="i i-users"></span>社交媒体<span class="mono">04</span></h3>
+                        <div class="links">
+                            <a class="link" href="https://www.weibo.com/u/7891530460" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/thumbs/weibo_photo.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/weibo.png" alt=""></span>
+                                <span class="link-info"><strong>Weibo</strong><span>DogOfYoimiya</span></span>
+                            </a>
+                            <a class="link" href="https://twitter.com/masaharu_izumi" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/x.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/x.png" alt=""></span>
+                                <span class="link-info"><strong>X</strong><span>IzumiMasaharu / @masaharu_izumi</span></span>
+                            </a>
+                            <a class="link" href="https://www.facebook.com/profile.php?id=61559120694360" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/thumbs/facebook_photo.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/facebook.png" alt=""></span>
+                                <span class="link-info"><strong>Facebook</strong><span>Masaharu Izumi</span></span>
+                            </a>
+                            <a class="link" href="https://www.instagram.com/dogofyoimiya/?hl=en" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/thumbs/instagram_photo.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/instagram.png" alt=""></span>
+                                <span class="link-info"><strong>Instagram</strong><span>dogofyoimiya / 和泉正治</span></span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="contact-row reveal" style="--c: var(--taki)">
+                        <h3 class="contact-title"><span class="i i-globe"></span>其他平台<span class="mono">15</span></h3>
+                        <div class="links">
+                            <a class="link" href="https://github.com/IzumiMasaharu" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/github.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/github.png" alt=""></span>
+                                <span class="link-info"><strong>GitHub</strong><span>IzumiMasaharu</span></span>
+                            </a>
+                            <a class="link" href="https://blog.csdn.net/imoutonomoe?spm=1010.2135.3001.5343" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/csdn.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/CSDN.png" alt=""></span>
+                                <span class="link-info"><strong>CSDN</strong><span>TakiLove</span></span>
+                            </a>
+                            <a class="link" href="https://space.bilibili.com/350892754" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/bilibili.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/bilibili.png" alt=""></span>
+                                <span class="link-info"><strong>Bilibili</strong><span>妹の萌え</span></span>
+                            </a>
+                            <a class="link" href="https://youtube.com/@dogofyoimiya?si=RBktRO0i9zkhy7AP" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/youtube.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/youtube.png" alt=""></span>
+                                <span class="link-info"><strong>YouTube</strong><span>DogOfYoimiya</span></span>
+                            </a>
+                            <a class="link" href="https://www.nicovideo.jp/user/130799092?ref=nicoiphone_other" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/niconico.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/niconico.png" alt=""></span>
+                                <span class="link-info"><strong>niconico</strong><span>ImoutoMoe</span></span>
+                            </a>
+                            <a class="link" href="https://tieba.baidu.com/home/main?id=tb.1.783be276.H3bXlyxKpau8FibJEJCHIA&amp;fr=userbar" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/thumbs/tieba_photo.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/tieba.png" alt=""></span>
+                                <span class="link-info"><strong>百度贴吧</strong><span>Imoutomoe</span></span>
+                            </a>
+                            <a class="link" href="https://www.zhihu.com/people/techotaku-12" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/zhihu.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/zhihu.png" alt=""></span>
+                                <span class="link-info"><strong>知乎</strong><span>TechOtaku</span></span>
+                            </a>
+                            <a class="link" href="https://discord.gg/6mUp4Z3h" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/thumbs/discord_photo.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/discord.png" alt=""></span>
+                                <span class="link-info"><strong>Discord</strong><span>imoutomoe</span></span>
+                            </a>
+                            <a class="link" href="https://www.reddit.com/user/No-Pay-9845" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/reddit.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/reddit.png" alt=""></span>
+                                <span class="link-info"><strong>Reddit</strong><span>RikkiLove</span></span>
+                            </a>
+                            <a class="link" href="https://steamcommunity.com/profiles/76561199044927524/" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/steam.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/steam.png" alt=""></span>
+                                <span class="link-info"><strong>Steam</strong><span>爱希什么时候桌艾</span></span>
+                            </a>
+                            <a class="link" href="https://api.xiaoheihe.cn/game/invite_friend_web_share/?heybox_id=45540852" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/thumbs/xiaoheihe_photo.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/xiaoheihe.png" alt=""></span>
+                                <span class="link-info"><strong>小黑盒</strong><span>DogOfYoimiya</span></span>
+                            </a>
+                            <a class="link" href="https://www.miyoushe.com/dby/accountCenter/postList?id=74922506" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/miyoushe.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/mys_logo.png" alt=""></span>
+                                <span class="link-info"><strong>米游社</strong><span>いずみ まさはる</span></span>
+                            </a>
+                            <a class="link" href="https://myanimelist.net/profile/RikkiLove" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/myanimelist.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/myanimelist.png" alt=""></span>
+                                <span class="link-info"><strong>MyAnimeList</strong><span>RikkiLove</span></span>
+                            </a>
+                            <a class="link" href="https://www.pixiv.net/users/43651846" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/avatars/pixiv.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/pixiv.png" alt=""></span>
+                                <span class="link-info"><strong>Pixiv</strong><span>IzumiMasaharu</span></span>
+                            </a>
+                            <a class="link" href="https://hequanzhengzhi.lofter.com" target="_blank" rel="noopener">
+                                <span class="link-pic"><img src="./src/thumbs/lofter_photo.webp" alt="" loading="lazy"><img class="link-logo" src="./src/ico/lofter.png" alt=""></span>
+                                <span class="link-info"><strong>Lofter</strong><span>TakiLove</span></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
 
-        <audio id="bgm" controls="controls" loop hidden>
-            <source src="./src/music/bgm.mp3" type="audio/mpeg" />
-            <source src="./src/music/bgm.oog" type="audio/oog" />
-        </source>
+        <footer class="footer">
+            <div class="footer-inner">
+                <img class="footer-pic" src="./src/thumbs/sakiko.webp" alt="祥子在电脑前" width="1024" height="576" loading="lazy">
+                <div>
+                    <p class="footer-line" lang="ja">「お幸せに」</p>
+                    <p class="footer-copy">&copy; 2021–2026 Izumi Masaharu. All Rights Reserved.</p>
+                </div>
+            </div>
+            <div class="five-bar" aria-hidden="true"></div>
+        </footer>
+
+        <audio id="bgm" loop preload="none">
+            <source src="./src/music/bgm.mp3" type="audio/mpeg">
+        </audio>
     </body>
 </html>

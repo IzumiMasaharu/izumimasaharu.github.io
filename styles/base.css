@@ -1,0 +1,51 @@
+@import url('font.css');
+
+:root {
+    --tomori: #77bbdd;
+    --anon:   #ff8899;
+    --rana:   #77dd77;
+    --soyo:   #ffdd88;
+    --taki:   #7777aa;
+
+    --tomori-ink: #2f6f99;
+    --anon-ink:   #c2456b;
+    --rana-ink:   #2e8540;
+    --soyo-ink:   #9a6f0c;
+    --taki-ink:   #4f4f8a;
+
+    --paper:    #f6f8fb;
+    --paper-2:  #eef3f8;
+    --ink:      #1f2a44;
+    --ink-soft: #55607a;
+    --line:     rgba(31, 42, 68, 0.1);
+    --name:     #3a2fd0;
+
+    --font-display: 'Matisse', 'Matisse Full', 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', serif;
+    --font-body: 'PingFang SC', 'Microsoft YaHei', '微软雅黑', 'Noto Sans CJK SC', 'Hiragino Sans GB', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 1px 2px rgba(31, 42, 68, 0.04), 0 8px 28px rgba(31, 42, 68, 0.07);
+
+    --five: linear-gradient(90deg, var(--tomori) 0 20%, var(--anon) 0 40%, var(--rana) 0 60%, var(--soyo) 0 80%, var(--taki) 0);
+
+    color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:focus-visible {
+    outline: 3px solid var(--tomori-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
