@@ -6,7 +6,8 @@
     python tools/update-avatars.py
 
 规则：
-  - 只有头像地址变了才重新下载，地址没变就跳过（避免每天都产生提交）。
+  - 只有头像地址变了才重新下载，地址没变就跳过。
+  - 地址变了也先按像素和旧图比较，画面基本一致就不改文件（避免每天都产生提交）。
   - 某个平台抓取失败时保留原来的图片，不影响其他平台。
   - 抓取记录写在 src/avatars/avatars.json。
 
@@ -21,12 +22,13 @@ import time
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "src", "avatars")
 MANIFEST = os.path.join(OUT_DIR, "avatars.json")
 SIZE = 200
+DIFF_THRESHOLD = 8  # 各通道平均像素差（0-255），低于此值视为同一张头像
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 
@@ -156,6 +158,18 @@ SOURCES = {
 }
 
 
+def same_image(a, path):
+    # 按像素比较，CDN 重新压缩或 Pillow 版本不同造成的细微差异视为没变
+    try:
+        b = Image.open(path).convert("RGBA")
+    except Exception:
+        return False
+    if b.size != a.size:
+        return False
+    diff = ImageStat.Stat(ImageChops.difference(a, b)).mean
+    return max(diff) < DIFF_THRESHOLD
+
+
 def save_avatar(data, path):
     im = Image.open(io.BytesIO(data))
     im.seek(0)
@@ -165,15 +179,12 @@ def save_avatar(data, path):
     s = min(w, h)
     im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s))
     im = im.resize((SIZE, SIZE), Image.LANCZOS)
+    if os.path.exists(path) and same_image(im, path):
+        return False
     buf = io.BytesIO()
     im.save(buf, "WEBP", quality=86, method=6)
-    new = buf.getvalue()
-    if os.path.exists(path):
-        with open(path, "rb") as f:
-            if f.read() == new:
-                return False
     with open(path, "wb") as f:
-        f.write(new)
+        f.write(buf.getvalue())
     return True
 
 
@@ -199,7 +210,8 @@ def main():
             else:
                 changed = save_avatar(get(url, headers), path)
                 entry["source"] = url
-                entry["updated"] = today
+                if changed:
+                    entry["updated"] = today
                 status = "已更新" if changed else "没变"
             entry["checked"] = today
             entry.pop("error", None)
