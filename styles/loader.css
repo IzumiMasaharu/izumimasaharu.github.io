@@ -115,16 +115,19 @@ html.js .text:not(.split) { opacity: 0; }
     height: 100%;
     background: #fff;
     transform-origin: left;
-    animation: barFill 1.5s cubic-bezier(0.4, 0, 0.2, 1) 1.1s both;
-}
-#loadingContainer.fading .loadBar::after { animation: none; }
-@keyframes barFill {
-    from { transform: scaleX(0); }
-    to   { transform: scaleX(0.92); }
+    transform: scaleX(var(--p, 0));
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* 开场素材加载好之前停在第一帧 */
+html.js #loadingContainer:not(.ready) .bgRect,
+html.js #loadingContainer:not(.ready) .loader,
+html.js #loadingContainer:not(.ready) .loader::before,
+html.js #loadingContainer:not(.ready) .text span,
+html.js #loadingContainer:not(.ready) .loadBar { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
-    .bgRect, .loader, .loader::before, .text span, .loadBar, .loadBar::after, #loadingContainer.done .bgRect { animation: none; }
+    .bgRect, .loader, .loader::before, .text span, .loadBar, #loadingContainer.done .bgRect { animation: none; }
     .bgRect { transition: opacity 0.4s ease; }
     #loadingContainer.done .bgRect { opacity: 0; }
 }
