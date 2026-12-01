@@ -86,6 +86,24 @@ a { color: inherit; }
 }
 
 .nav { display: flex; gap: 4px; }
+
+/* 语言切换 */
+.lang-switch {
+    display: flex;
+    gap: 2px;
+}
+.lang-switch a {
+    padding: 4px 8px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+}
+.lang-switch a:hover { color: var(--ink); background: var(--paper-2); }
+.lang-switch a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
 .nav a {
     position: relative;
     padding: 6px 14px;

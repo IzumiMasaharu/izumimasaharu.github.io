@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="is-loading">
+<html lang="zh-Hans" class="is-loading">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,16 @@
         <meta property="og:title" content="和泉 正治 | Izumi Masaharu">
         <meta property="og:description" content="图形工程师 · 广州库洛游戏">
         <meta property="og:type" content="website">
+        <meta property="og:url" content="https://izumimasaharu.github.io/">
+        <meta property="og:locale" content="zh_CN">
         <title>和泉 正治 | Izumi Masaharu</title>
+
+        <link rel="canonical" href="https://izumimasaharu.github.io/">
+        <link rel="alternate" hreflang="zh-Hans" href="https://izumimasaharu.github.io/">
+        <link rel="alternate" hreflang="zh-Hant" href="https://izumimasaharu.github.io/zh-Hant/">
+        <link rel="alternate" hreflang="en" href="https://izumimasaharu.github.io/en/">
+        <link rel="alternate" hreflang="ja" href="https://izumimasaharu.github.io/ja/">
+        <link rel="alternate" hreflang="x-default" href="https://izumimasaharu.github.io/">
 
         <link rel="icon" href="./favicon.ico">
         <link rel="preload" href="./src/fonts/matisse-subset.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,7 +63,14 @@
                 <a href="#career">Career</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <button id="musicIcon" class="disc" type="button" aria-label="播放背景音乐" aria-pressed="true">
+            <div class="lang-switch" aria-label="语言">
+                <a href="/" hreflang="zh-Hans" aria-current="page">简</a>
+                <a href="/zh-Hant/" hreflang="zh-Hant">繁</a>
+                <a href="/en/" hreflang="en">EN</a>
+                <a href="/ja/" hreflang="ja">日</a>
+            </div>
+            <button id="musicIcon" class="disc" type="button" aria-label="播放背景音乐" aria-pressed="true"
+                    data-label-play="播放背景音乐" data-label-pause="暂停背景音乐">
                 <img src="./src/thumbs/volume_on.webp" alt="">
             </button>
         </header>

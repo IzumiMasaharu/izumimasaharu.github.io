@@ -6,7 +6,9 @@
 
     function setState(playing) {
         disc.setAttribute("aria-pressed", playing ? "false" : "true");
-        disc.setAttribute("aria-label", playing ? "暂停背景音乐" : "播放背景音乐");
+        var labelPlay = disc.dataset.labelPlay || "Play BGM";
+        var labelPause = disc.dataset.labelPause || "Pause BGM";
+        disc.setAttribute("aria-label", playing ? labelPause : labelPlay);
     }
 
     function tryPlay() {
